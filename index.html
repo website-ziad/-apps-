@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10100e">
+  <meta name="description" content="استوديو زياد — مساحة إبداعك للبناء والصور والفيديو.">
+  <title>استوديو زياد | Ziad Studio</title>
+  <style>
+    :root {
+      --bg: #10100e;
+      --panel: #191916;
+      --panel-2: #20201c;
+      --line: rgba(255,255,255,.09);
+      --text: #f7f4e9;
+      --muted: #a7a59b;
+      --yellow: #ffd447;
+      --orange: #ff8a32;
+      --radius: 22px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 75% -15%, rgba(255,174,42,.13), transparent 40%),
+        var(--bg);
+    }
+    button, input, textarea, select { font: inherit }
+    button { cursor: pointer }
+    .app { max-width: 1180px; margin: auto; min-height: 100vh; padding: 20px 24px 110px }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:26px }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:.1px }
+    .brand-mark {
+      display:grid; place-items:center; width:42px; height:42px; border-radius:14px;
+      color:#18140a; font-size:22px; background:linear-gradient(140deg,var(--yellow),var(--orange));
+      box-shadow:0 6px 25px #ffae282c;
+    }
+    .brand small { display:block; color:var(--muted); font-weight:500; font-size:11px; margin-top:1px }
+    .header-actions { display:flex; gap:9px }
+    .icon-btn, .soft-btn {
+      color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:14px;
+      padding:10px 13px;
+    }
+    .icon-btn { width:43px; height:43px; padding:0; font-size:17px }
+    main { min-height:68vh }
+    .hero {
+      min-height:330px; overflow:hidden; position:relative; border:1px solid #ffc94324;
+      border-radius:30px; padding:clamp(28px,6vw,65px);
+      background:
+        radial-gradient(circle at 75% 45%, #ffa82a30 0 3%, transparent 34%),
+        radial-gradient(circle at 82% 50%, #ffcf4624 0 1%, transparent 42%),
+        linear-gradient(120deg,#1b1a15,#171611 58%,#292016);
+    }
+    .hero:after {
+      content:"✦"; position:absolute; left:9%; top:13%; color:#ffd447;
+      font-size:clamp(100px,18vw,220px); opacity:.16; transform:rotate(-15deg);
+      text-shadow:0 0 80px #ff9a22;
+    }
+    .eyebrow { color:var(--yellow); font-size:13px; font-weight:700; letter-spacing:.5px }
+    h1 { font-size:clamp(34px,6vw,62px); line-height:1.2; margin:14px 0 }
+    .gradient-text { background:linear-gradient(90deg,var(--yellow),var(--orange)); color:transparent; background-clip:text }
+    .hero p, .section-intro { color:var(--muted); line-height:1.9; max-width:590px }
+    .primary {
+      border:0; border-radius:14px; padding:13px 20px; font-weight:800; color:#19150b;
+      background:linear-gradient(100deg,var(--yellow),var(--orange)); box-shadow:0 8px 24px #ff9a2230;
+    }
+    .hero .primary { margin-top:13px }
+    .section-head { margin:30px 0 15px }
+    h2 { font-size:23px; margin:0 0 8px }
+    .section-intro { margin:0; font-size:14px }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+    .card {
+      border:1px solid var(--line); background:linear-gradient(145deg,#1c1c18,#171714);
+      border-radius:var(--radius); padding:20px; min-height:155px; transition:.2s;
+    }
+    .card:hover { transform:translateY(-3px); border-color:#ffd44766 }
+    .card .symbol { font-size:25px; margin-bottom:13px }
+    .card h3 { margin:0 0 7px; font-size:17px }
+    .card p { color:var(--muted); font-size:13px; line-height:1.7; margin:0 }
+    .page { display:none }
+    .page.active { display:block; animation:appear .24s ease }
+    @keyframes appear { from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:none} }
+    .page-title { margin:8px 0 18px }
+    .back { color:var(--yellow); background:none; border:0; padding:5px 0 12px }
+    .workspace { border:1px solid var(--line); border-radius:24px; padding:20px; background:#171714 }
+    .chat-box { min-height:210px; max-height:330px; overflow:auto; display:flex; flex-direction:column; gap:12px; padding:5px 0 18px }
+    .bubble { max-width:82%; line-height:1.8; padding:12px 15px; border-radius:17px; font-size:14px }
+    .bubble.assistant { align-self:flex-start; background:var(--panel-2); color:#e8e5db }
+    .bubble.user { align-self:flex-end; background:#45381b; border:1px solid #ffd44728 }
+    .composer { border:1px solid var(--line); border-radius:18px; padding:10px; background:#11110f }
+    .composer textarea { width:100%; min-height:76px; resize:vertical; color:var(--text); background:transparent; border:0; outline:0 }
+    .composer-tools { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+    .composer-tools .spacer { flex:1 }
+    .tool-btn { background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:9px 12px }
+    .tool-btn:hover, .soft-btn:hover { border-color:#ffd44777 }
+    input[type=file] { display:none }
+    select, .setting-input {
+      background:#11110f; color:var(--text); border:1px solid var(--line); border-radius:12px; padding:10px;
+    }
+    .progress-wrap { margin:18px 0; border:1px solid var(--line); border-radius:20px; padding:19px; background:#191916 }
+    .progress-label { display:flex; justify-content:space-between; gap:10px; font-size:14px; margin-bottom:12px }
+    .progress-track { height:9px; background:#303029; border-radius:20px; overflow:hidden }
+    .progress-bar { height:100%; width:0; background:linear-gradient(90deg,var(--yellow),var(--orange)); border-radius:20px; transition:width .5s }
+    .preview {
+      min-height:230px; display:grid; place-items:center; text-align:center; padding:22px;
+      border:1px solid #ffd44724; border-radius:21px;
+      background:radial-gradient(circle at 50% 20%,#ffa52c2c,transparent 58%),linear-gradient(135deg,#24221b,#141411);
+    }
+    .preview .mock { width:min(440px,100%); border:1px solid #ffffff1c; border-radius:16px; padding:22px; background:#171714; box-shadow:0 20px 60px #0007 }
+    .preview .mock h3 { font-size:25px; margin:12px }
+    .preview .mock p { color:var(--muted); font-size:13px }
+    .preview .mock-pill { display:inline-block; padding:9px 17px; border-radius:99px; color:#18150c; background:var(--yellow); font-size:12px; font-weight:800 }
+    .result-box { margin-top:16px; display:none }
+    .result-box.show { display:block }
+    .drop-zone { border:1px dashed #ffd44766; border-radius:20px; padding:25px; text-align:center; color:var(--muted); margin:16px 0 }
+    .file-name { font-size:13px; color:var(--yellow); margin-top:9px; overflow-wrap:anywhere }
+    .output-card { border:1px solid var(--line); background:var(--panel); border-radius:20px; padding:20px; margin-top:16px }
+    .output-art { height:230px; border-radius:16px; display:grid; place-items:center; text-align:center; color:#231a0c;
+      background:radial-gradient(circle at 35% 35%,#fff2a1,transparent 19%),radial-gradient(circle at 65% 62%,#ff7b32,transparent 25%),linear-gradient(135deg,#ffcf46,#ed6e25) }
+    .output-art span { font-size:46px; filter:drop-shadow(0 5px 15px #8e3b24) }
+    .history-list { display:grid; gap:10px }
+    .history-item { padding:15px; border:1px solid var(--line); border-radius:15px; background:var(--panel); display:flex; justify-content:space-between; gap:12px }
+    .history-item small { color:var(--muted) }
+    .settings-list { display:grid; gap:13px }
+    .setting-row { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--panel) }
+    .setting-row p { color:var(--muted); font-size:12px; margin:5px 0 0 }
+    .swatches { display:flex; gap:8px }
+    .swatch { width:25px; height:25px; border-radius:50%; border:2px solid #fff5; cursor:pointer }
+    .bottom-nav {
+      position:fixed; z-index:5; bottom:14px; left:50%; transform:translateX(-50%);
+      width:min(760px,calc(100% - 24px)); display:flex; justify-content:space-around; gap:4px;
+      padding:9px; border:1px solid #ffffff1a; border-radius:21px; background:#191916ed;
+      backdrop-filter:blur(16px); box-shadow:0 15px 50px #0008;
+    }
+    .nav-btn { flex:1; border:0; border-radius:14px; color:var(--muted); background:transparent; padding:9px 4px; font-size:11px }
+    .nav-btn span { display:block; font-size:19px; margin-bottom:3px }
+    .nav-btn.active { color:var(--yellow); background:#ffd44712 }
+    .toast { position:fixed; z-index:10; bottom:100px; left:50%; transform:translate(-50%,12px); opacity:0;
+      background:#25251f; border:1px solid #ffd44755; color:var(--text); border-radius:14px; padding:12px 17px;
+      transition:.2s; pointer-events:none; text-align:center; width:max-content; max-width:90% }
+    .toast.show { opacity:1; transform:translate(-50%,0) }
+    .note { border:1px solid #ffd44730; border-radius:14px; padding:12px; color:var(--muted); font-size:12px; line-height:1.8; margin-top:14px }
+    @media(max-width:700px) {
+      .app { padding:16px 15px 105px }
+      .grid { grid-template-columns:1fr }
+      .hero { min-height:310px; padding:30px 23px }
+      .card { min-height:unset }
+      .nav-btn { font-size:10px }
+      .nav-btn span { font-size:17px }
+      .workspace { padding:14px }
+      .setting-row { align-items:flex-start; flex-direction:column }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div>استوديو زياد<small>ZIAD STUDIO · مساحة إبداعك</small></div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="homeBtn" aria-label="الرئيسية">⌂</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">⚙</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="homePage">
+        <div class="hero">
+          <div class="eyebrow">فكرتك.. تبدأ من هنا</div>
+          <h1>أهلاً بيك في<br><span class="gradient-text">استوديو زياد</span></h1>
+          <p>مساحة واحدة تساعدك تبدأ تصميم تطبيقك، صورتك، أو فكرتك الإبداعية — ببساطة وبالطريقة اللي تناسبك.</p>
+          <button class="primary" data-go="buildPage">يلا نبدأ <span>←</span></button>
+        </div>
+        <div class="section-head">
+          <h2>تبدأ بإيه النهارده؟</h2>
+          <p class="section-intro">اختار الأداة المناسبة، واكتب فكرتك بالتفصيل.</p>
+        </div>
+        <div class="grid">
+          <button class="card" data-go="buildPage"><div class="symbol">⌘</div><h3>ابني تطبيقك</h3><p>اكتب وصف فكرتك وابدأ تخطيط تطبيقك.</p></button>
+          <button class="card" data-go="videoPage"><div class="symbol">▶</div><h3>ابني فيديو</h3><p>جهز ملفات الفيديو والصور لفكرة مشروعك.</p></button>
+          <button class="card" data-go="imagePage"><div class="symbol">✧</div><h3>صورة</h3><p>اكتب وصف الصورة اللي في خيالك.</p></button>
+          <button class="card" data-go="projectsPage"><div class="symbol">▤</div><h3>تطبيقاتي</h3><p>ارجع للأفكار اللي سجلتها هنا.</p></button>
+          <button class="card" data-go="settingsPage"><div class="symbol">⚙</div><h3>الإعدادات</h3><p>ظبط اللغة والألوان والتفضيلات.</p></button>
+          <button class="card" data-go="buildPage"><div class="symbol">✦</div><h3>البناء</h3><p>حوّل فكرتك لخطوات واضحة للبدء.</p></button>
+        </div>
+      </section>
+
+      <section class="page" id="buildPage">
+        <button class="back" data-go="homePage">→ الرئيسية</button>
+        <h2 class="page-title">ابني تطبيقك</h2>
+        <p class="section-intro">احكيلي عن تطبيقك بالمصري أو بأي لغة. دي واجهة تجريبية لحفظ الفكرة وعرض تصور أولي.</p>
+        <div class="workspace">
+          <div class="chat-box" id="buildChat">
+            <div class="bubble assistant">أهلاً بيك! احكيلي فكرتك: التطبيق هيعمل إيه؟ ومين هيستخدمه؟</div>
+          </div>
+          <div class="composer">
+            <textarea id="appPrompt" placeholder="مثال: عايز تطبيق لتنظيم مواعيد التمرين..."></textarea>
+            <div class="composer-tools">
+              <label class="tool-btn" for="buildFiles">＋ ملف</label>
+              <input id="buildFiles" type="file" accept="image/*,video/*,.pdf,.txt,.doc,.docx">
+              <button class="tool-btn" id="voiceBtn" title="إملاء صوتي">🎙 صوت</button>
+              <select id="languageSelect" aria-label="اللغة">
+                <option>العربية المصرية</option><option>العربية</option><option>English</option><option>Français</option><option>Español</option>
+              </select>
+              <span class="spacer"></span>
+              <button class="primary" id="buildBtn">ابدأ البناء ✦</button>
+            </div>
+            <div class="file-name" id="buildFileName"></div>
+          </div>
+        </div>
+        <div class="progress-wrap" id="progressWrap" hidden>
+          <div class="progress-label"><span id="progressText">بنجهز تصورك...</span><b id="progressNumber">0%</b></div>
+          <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+        <div class="result-box" id="buildResult">
+          <div class="preview">
+            <div class="mock">
+              <span class="eyebrow">معاينة مبدئية</span>
+              <h3 id="mockTitle">فكرتك هتظهر هنا</h3>
+              <p>ده تصور بصري تجريبي، مش تطبيق منشور أو ملف تثبيت.</p>
+              <span class="mock-pill">ابدأ الآن</span>
+            </div>
+          </div>
+          <div class="workspace" style="margin-top:14px">
+            <div class="bubble assistant">تحب تعدّل حاجة في الفكرة؟ اكتب ملاحظتك تحت. التعديلات هنا توضيحية فقط.</div>
+            <div class="composer">
+              <textarea id="editPrompt" placeholder="اكتب التعديل اللي في بالك..."></textarea>
+              <div class="composer-tools"><span class="spacer"></span><button class="primary" id="editBtn">سجّل التعديل</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="note">تنبيه: بناء تطبيق حقيقي، أو تصديره كـ APK / iOS، يحتاج خدمة ذكاء اصطناعي وخادمًا وخطوات بناء ونشر غير متاحة في ملف الواجهة وحده.</div>
+      </section>
+
+      <section class="page" id="videoPage">
+        <button class="back" data-go="homePage">→ الرئيسية</button>
+        <h2 class="page-title">ابني فيديو</h2>
+        <p class="section-intro">ارفع صورة أو فيديو واكتب المطلوب. في النسخة دي هنحفظ فكرتك محليًا كعنصر في سجلّك.</p>
+        <div class="workspace">
+          <div class="drop-zone">اختار فيديو أو صورة من جهازك<br><br>
+            <label class="primary" for="videoFiles">＋ اختار ملفات</label>
+            <input id="videoFiles" type="file" accept="image/*,video/*" multiple>
+            <div class="file-name" id="videoFileName"></div>
+          </div>
+          <textarea class="setting-input" id="videoPrompt" style="width:100%;min-height:100px" placeholder="اكتب وصف التعديل اللي عايزه..."></textarea>
+          <button class="primary" style="margin-top:12px" id="videoBtn">جهّز مشروعي</button>
+          <div class="note">تجميع ومعالجة الفيديو وتنزيله كفيديو نهائي غير متاحين في الواجهة التجريبية.</div>
+        </div>
+      </section>
+
+      <section class="page" id="imagePage">
+        <button class="back" data-go="homePage">→ الرئيسية</button>
+        <h2 class="page-title">صورة</h2>
+        <p class="section-intro">اكتب وصف الصورة اللي نفسك فيها. توليد الصور الحقيقي يحتاج ربطًا بخدمة صور.</p>
+        <div class="workspace">
+          <textarea class="setting-input" id="imagePrompt" style="width:100%;min-height:100px" placeholder="مثال: مدينة مستقبلية وقت الغروب بألوان دافئة..."></textarea>
+          <button class="primary" style="margin-top:12px" id="imageBtn">جهّز تصور الصورة ✧</button>
+          <div class="result-box" id="imageResult">
+            <div class="output-card">
+              <div class="output-art"><span>✦</span></div>
+              <p style="color:var(--muted);font-size:13px">تصميم زخرفي تجريبي — مش صورة مولدة بالذكاء الاصطناعي.</p>
+              <button class="soft-btn" id="downloadImage">تنزيل صورة توضيحية</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="projectsPage">
+        <button class="back" data-go="homePage">→ الرئيسية</button>
+        <h2 class="page-title">تطبيقاتي</h2>
+        <p class="section-intro">أفكارك المحفوظة في المتصفح ده.</p>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <section class="page" id="settingsPage">
+        <button class="back" data-go="homePage">→ الرئيسية</button>
+        <h2 class="page-title">الإعدادات</h2>
+        <p class="section-intro">تفضيلات بسيطة محفوظة على جهازك.</p>
+        <div class="settings-list">
+          <div class="setting-row"><div><b>لغة الواجهة</b><p>الواجهة الحالية بالعربي المصري.</p></div>
+            <select id="uiLanguage"><option>العربية المصرية</option><option>English</option></select>
+          </div>
+          <div class="setting-row"><div><b>لون اللمسات</b><p>اختار لونًا من لوحة استوديو زياد.</p></div>
+            <div class="swatches">
+              <button class="swatch" aria-label="أصفر" data-color="#ffd447" style="background:#ffd447"></button>
+              <button class="swatch" aria-label="برتقالي" data-color="#ff9a3c" style="background:#ff9a3c"></button>
+              <button class="swatch" aria-label="ذهبي" data-color="#eabf72" style="background:#eabf72"></button>
+            </div>
+          </div>
+          <div class="setting-row"><div><b>تاريخ بداية الجلسة</b><p>التوقيت المحلي للجهاز، مش تاريخ إنشاء التطبيق.</p></div><span id="sessionDate"></span></div>
+          <div class="setting-row"><div><b>إدارة السجل</b><p>امسح الأفكار المحفوظة في هذا المتصفح.</p></div><button class="soft-btn" id="clearHistory">مسح السجل</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-btn active" data-go="homePage"><span>⌂</span>الرئيسية</button>
+    <button class="nav-btn" data-go="buildPage"><span>⌘</span>البناء</button>
+    <button class="nav-btn" data-go="videoPage"><span>▶</span>فيديو</button>
+    <button class="nav-btn" data-go="imagePage"><span>✧</span>صورة</button>
+    <button class="nav-btn" data-go="projectsPage"><span>▤</span>تطبيقاتي</button>
+    <button class="nav-btn" data-go="settingsPage"><span>⚙</span>الإعدادات</button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const pages = [...document.querySelectorAll(".page")];
+    const navButtons = [...document.querySelectorAll(".nav-btn")];
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+
+    function toast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
+    }
+    function go(pageId) {
+      pages.forEach(page => page.classList.toggle("active", page.id === pageId));
+      navButtons.forEach(button => button.classList.toggle("active", button.dataset.go === pageId));
+      if (pageId === "projectsPage") renderHistory();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll("[data-go]").forEach(button => {
+      button.addEventListener("click", () => go(button.dataset.go));
+    });
+    document.getElementById("homeBtn").onclick = () => go("homePage");
+    document.getElementById("settingsBtn").onclick = () => go("settingsPage");
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem("ziadStudioHistory") || "[]"); }
+      catch { return []; }
+    }
+    function saveHistory(item) {
+      const history = getHistory();
+      history.unshift({ ...item, date: new Date().toLocaleString("ar-EG") });
+      localStorage.setItem("ziadStudioHistory", JSON.stringify(history.slice(0, 50)));
+    }
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      const history = getHistory();
+      list.innerHTML = "";
+      if (!history.length) {
+        list.innerHTML = '<div class="note">لسه مفيش عناصر محفوظة. ابدأ بفكرة جديدة من قسم البناء أو الصورة أو الفيديو.</div>';
+        return;
+      }
+      history.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+        const detail = document.createElement("div");
+        const title = document.createElement("b");
+        title.textContent = item.title || "فكرة جديدة";
+        const date = document.createElement("small");
+        date.textContent = " · " + (item.date || "");
+        detail.append(title, date);
+        const kind = document.createElement("small");
+        kind.textContent = item.kind || "فكرة";
+        row.append(detail, kind);
+        list.append(row);
+      });
+    }
+    function displayFile(input, targetId) {
+      const target = document.getElementById(targetId);
+      const files = [...(input.files || [])].map(file => file.name);
+      target.textContent = files.length ? "الملفات: " + files.join("، ") : "";
+    }
+    document.getElementById("buildFiles").addEventListener("change", event => displayFile(event.target, "buildFileName"));
+    document.getElementById("videoFiles").addEventListener("change", event => displayFile(event.target, "videoFileName"));
+
+    document.getElementById("buildBtn").addEventListener("click", () => {
+      const prompt = document.getElementById("appPrompt").value.trim();
+      if (!prompt) return toast("اكتبلي وصف فكرتك الأول.");
+      const chat = document.getElementById("buildChat");
+      const userBubble = document.createElement("div");
+      userBubble.className = "bubble user";
+      userBubble.textContent = prompt;
+      chat.append(userBubble);
+      const progressWrap = document.getElementById("progressWrap");
+      const result = document.getElementById("buildResult");
+      progressWrap.hidden = false;
+      result.classList.remove("show");
+      let progress = 0;
+      const bar = document.getElementById("progressBar");
+      const number = document.getElementById("progressNumber");
+      const label = document.getElementById("progressText");
+      const phrases = ["بنرتب فكرتك...", "بنجهز معاينة توضيحية...", "قربنا نخلص..."];
+      const timer = setInterval(() => {
+        progress = Math.min(progress + 10, 100);
+        bar.style.width = progress + "%";
+        number.textContent = progress + "%";
+        label.textContent = phrases[Math.min(2, Math.floor(progress / 40))];
+        if (progress === 100) {
+          clearInterval(timer);
+          document.getElementById("mockTitle").textContent = prompt.slice(0, 48);
+          result.classList.add("show");
+          chat.scrollTop = chat.scrollHeight;
+          saveHistory({ kind: "تطبيق", title: prompt.slice(0, 80) });
+          toast("جهزنا معاينة توضيحية لفكرتك.");
+        }
+      }, 110);
+      document.getElementById("appPrompt").value = "";
+    });
+
+    document.getElementById("editBtn").addEventListener("click", () => {
+      const input = document.getElementById("editPrompt");
+      const value = input.value.trim();
+      if (!value) return toast("اكتب التعديل الأول.");
+      const bubble = document.createElement("div");
+      bubble.className = "bubble user";
+      bubble.textContent = value;
+      document.getElementById("buildChat").append(bubble);
+      input.value = "";
+      toast("اتسجل التعديل في المحادثة التجريبية.");
+    });
+
+    document.getElementById("voiceBtn").addEventListener("click", () => {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return toast("الإملاء الصوتي مش مدعوم في المتصفح ده.");
+      const recognition = new SpeechRecognition();
+      recognition.lang = document.getElementById("languageSelect").value === "English" ? "en-US" : "ar-EG";
+      recognition.onresult = event => {
+        document.getElementById("appPrompt").value += event.results[0][0].transcript;
+      };
+      recognition.onerror = () => toast("ماقدرناش نسمع الصوت. اتأكد من إذن الماي
